@@ -335,7 +335,7 @@ class _DashboardState extends State<Dashboard> {
   }
 }
 
-// --- HALAMAN KUIS (Dengan Progress Bar & Timer) ---
+// --- HALAMAN KUIS
 class QuizPage extends StatefulWidget {
   const QuizPage({super.key});
 
@@ -528,7 +528,7 @@ class _QuizPageState extends State<QuizPage> {
                   style: const TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold)),
             )
           ],
-          // Progress Bar ditaruh di bawah AppBar
+          // Progress Bar
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(6.0),
             child: LinearProgressIndicator(
@@ -549,7 +549,7 @@ class _QuizPageState extends State<QuizPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // --- UI INDIKATOR TIMER OKSIGEN ---
+                  // UI INDIKATOR TIMER OKSIGEN
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

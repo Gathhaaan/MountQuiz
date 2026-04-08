@@ -7,7 +7,8 @@ class QuizBrain {
   String currentDifficulty = '';
   List<Question> _activeQuestions = [];
 
-  // ================= 1. BANK SOAL MUDAH (20 SOAL) =================
+  List<String> _currentOptions = [];
+
   final List<Question> _easyBank = [
     Question(questionText: 'Gunung tertinggi di Pulau Jawa adalah...', options: ['Semeru', 'Bromo', 'Merapi', 'Slamet'], answer: 'Semeru'),
     Question(questionText: 'Gunung berapi yang terletak di tengah laut Selat Sunda adalah...', options: ['Krakatau', 'Tambora', 'Rinjani', 'Batur'], answer: 'Krakatau'),
@@ -31,7 +32,7 @@ class QuizBrain {
     Question(questionText: 'Status peringatan gunung berapi paling tinggi (paling berbahaya) adalah...', options: ['Awas', 'Siaga', 'Waspada', 'Normal'], answer: 'Awas'),
   ];
 
-  // ================= 2. BANK SOAL SEDANG (20 SOAL) =================
+
   final List<Question> _mediumBank = [
     Question(questionText: 'Berapakah ketinggian Gunung Semeru (Mahameru)?', options: ['3.676 mdpl', '3.805 mdpl', '3.428 mdpl', '3.142 mdpl'], answer: '3.676 mdpl'),
     Question(questionText: 'Danau kawah yang indah di Gunung Rinjani bernama...', options: ['Segara Anak', 'Ranu Kumbolo', 'Danau Toba', 'Kawah Putih'], answer: 'Segara Anak'),
@@ -55,7 +56,6 @@ class QuizBrain {
     Question(questionText: 'Letusan gunung di NTB tahun 1815 yang memengaruhi iklim dunia adalah...', options: ['Tambora', 'Krakatau', 'Rinjani', 'Agung'], answer: 'Tambora'),
   ];
 
-  // ================= 3. BANK SOAL SULIT (20 SOAL LAMA) =================
   final List<Question> _hardBank = [
     Question(questionText: 'Fenomena "Blue Fire" di Kawah Ijen sebenarnya adalah...', options: ['Lava biru', 'Gas sulfur yang terbakar', 'Pantulan langit', 'Oksigen cair'], answer: 'Gas sulfur yang terbakar'),
     Question(questionText: 'Siapakah orang Indonesia pertama yang mencapai puncak Everest?', options: ['Asmujiono', 'Misirin', 'Clara Sumarwati', 'Prada Asmuni'], answer: 'Asmujiono'),
@@ -79,11 +79,9 @@ class QuizBrain {
     Question(questionText: 'Gunung Denali merupakan puncak tertinggi di wilayah...', options: ['Kanada', 'Alaska (AS)', 'Rusia', 'Greenland'], answer: 'Alaska (AS)'),
   ];
 
-  // FUNGSI PERSIAPAN KUIS BERDASARKAN LEVEL
   void prepareQuiz(String level) {
-    currentDifficulty = level; // Simpan level yang dipilih
+    currentDifficulty = level;
 
-    // Pilih bank soal berdasarkan input
     if (level == 'Mudah') {
       _activeQuestions = List.from(_easyBank);
     } else if (level == 'Sedang') {
@@ -92,29 +90,37 @@ class QuizBrain {
       _activeQuestions = List.from(_hardBank);
     }
 
-    _activeQuestions.shuffle(); // Acak bank soal terpilih
-    _activeQuestions = _activeQuestions.sublist(0, 10); // Ambil 10 soal saja
+    _activeQuestions.shuffle();
+    _activeQuestions = _activeQuestions.sublist(0, 10);
 
     _questionNumber = 0;
     _score = 0;
     _wrongAnswers = 0;
+
+    _shuffleCurrentOptions();
   }
 
   void nextQuestion() {
-    if (_questionNumber < _activeQuestions.length - 1) _questionNumber++;
+    if (_questionNumber < _activeQuestions.length - 1) {
+      _questionNumber++;
+      _shuffleCurrentOptions();
+    }
+  }
+
+  void _shuffleCurrentOptions() {
+    if (_activeQuestions.isNotEmpty) {
+      _currentOptions = List.from(_activeQuestions[_questionNumber].options);
+      _currentOptions.shuffle();
+    }
   }
 
   String getQuestionText() => _activeQuestions[_questionNumber].questionText;
 
-  List<String> getOptions() {
-    List<String> opts = List.from(_activeQuestions[_questionNumber].options);
-    opts.shuffle();
-    return opts;
-  }
+  List<String> getOptions() => _currentOptions;
 
   String getCorrectAnswer() => _activeQuestions[_questionNumber].answer;
   bool isFinished() => _questionNumber >= _activeQuestions.length - 1;
-  void reset() => prepareQuiz(currentDifficulty); // Reset dengan level yang sama
+  void reset() => prepareQuiz(currentDifficulty);
   int getScore() => _score;
   void incrementScore() => _score++;
   void incrementWrong() => _wrongAnswers++;
